@@ -6,7 +6,7 @@
 
 To make connection with the DockerHub user provisioning API, we used mechanism for obtaining credentials from docker CLI tool [hub-tool](https://github.com/docker/hub-tool), you can find used code and changes done on it in [folder external](./pkg/dockerhub/external/).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -26,14 +26,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_USERNAME=username BATON_ACCESS_TOKEN=access-token ghcr.io/conductorone/baton-dockerhub:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_USERNAME=username BATON_ACCESS_TOKEN=access-token public.ecr.aws/conductorone/baton-dockerhub:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-dockerhub/cmd/baton-dockerhub@main
 
 BATON_USERNAME=username BATON_ACCESS_TOKEN=access-token baton-dockerhub
